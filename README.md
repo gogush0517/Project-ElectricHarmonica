@@ -1,4 +1,4 @@
-# Project-이름
+# Project-ElectricHarmonica
 
 > 리눅스 커널 프로그래밍을 통한 하드웨어 디바이스 제어 및 시스템 프로세스 관리 프로젝트
 
