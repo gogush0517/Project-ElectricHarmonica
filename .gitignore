@@ -1,0 +1,16 @@
+# 빌드 결과물
+build/
+Debug/
+Release/
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+__pycache__/
+.venv/
+.env
+*.pem
+config_local.*
+dataset/
+*.zip

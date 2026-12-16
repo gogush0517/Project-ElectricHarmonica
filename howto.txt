@@ -1,0 +1,10 @@
+1. 빌드
+make
+dtc -@ -I dts -O dtb -o my-hcsr04.dtbo my-hcsr04-overlay.dts
+
+2. 실행 방법
+sudo mknod /dev/myhcsr04 c 120 4
+sudo rmmod project
+sudo dtoverlay -d . my-hcsr04
+sudo insmod project.ko
+sudo ./apptest
