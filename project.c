@@ -280,16 +280,12 @@ irqreturn_t key_isr(int irq, void *dev_id)
 irqreturn_t thread_fn(int irq, void *dev_id) {
 	printk("thread_fn() called\n");
 
-	// hcsr04_flag를 0으로 초기화 및 기타 변수 초기화 (구현 필요)
 	hcsr04_isr_count = 0;
 	hcsr04_flag = 0;
-	// 10us 이상 트리거 신호를 high로 유지한 후 low로 전환 (구현 필요)
+	
 	hcsr04_trig_high();
 	usleep_range(10, 20);
 	hcsr04_trig_low();
-
-	// Interruptible sleep 상태에서 hcsr04_flag가 0이 아닌 경우까지 대기
-	// 인터럽트 핸들러에서 hcsr04_flag를 1로 설정하고 wake_up_interruptible(&hcsr04_waitqueue);를 호출하면 깨어남
 	
 	printk("devtest: waiting hcsr04 event\n");
 	if (wait_event_interruptible(hcsr04_waitqueue, hcsr04_flag != 0)) {
@@ -322,17 +318,9 @@ irqreturn_t thread_fn(int irq, void *dev_id) {
 
 irqreturn_t hcsr04_isr(int irq, void *dev_id)
 {
-	/* Implement code */
-
-	// 필요한 변수 선언 (구현 필요)
 	static ktime_t t1, t2;
 
-	// 인터럽트 발생 시 isr_count를 1 증가시킴
 	hcsr04_isr_count++;
-
-	// isr_count를 보고 rising edge인지 falling edge인지 판단하고, 측정 시작/종료 및 거리 계산 수행 (구현 필요)
-	// 참고: ktime_get() 함수를 사용하여 현재 시간을 가져올 수 있음
-	// 참고: hcsr04_flag를 1로 설정하고 wake_up_interruptible(&hcsr04_waitqueue);를 호출하여 대기 중인 프로세스를 깨움
 
 	if(hcsr04_isr_count % 2 == 1) {	// Rising edge
 		t1 = ktime_get();
